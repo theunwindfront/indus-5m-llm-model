@@ -2,7 +2,10 @@
 
 ![LLM Architecture](architecture.gif)
 
-**`indus-5m`** is a lightweight, **100% from-scratch conversational LLM** trained with a custom SentencePiece BPE tokenizer and randomly initialized Transformer weights (zero 3rd-party pre-trained weights), exported to GGUF for **Ollama**.
+**`indus-5m`** is a lightweight, **100% from-scratch conversational LLM** trained with a custom SentencePiece BPE tokenizer and randomly initialized Transformer weights (zero 3rd-party pre-trained weights), exported to GGUF and published on **Ollama**:
+
+* **Ollama Hub:** [https://ollama.com/theunwindfront/indus-5m](https://ollama.com/theunwindfront/indus-5m)
+* **Run anywhere:** `ollama run theunwindfront/indus-5m`
 
 ---
 
