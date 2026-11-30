@@ -1,0 +1,7 @@
+FROM /models/indus-5m.gguf
+
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 512
+
+SYSTEM """You are a helpful, concise conversational assistant. Adapt your tone, terminology, and guardrails to the industry context provided in the conversation."""
