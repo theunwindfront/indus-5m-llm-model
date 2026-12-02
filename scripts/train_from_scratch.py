@@ -76,14 +76,14 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train a custom Transformer chatbot from scratch")
     parser.add_argument("--data", default="data/train.jsonl", help="Path to JSONL training data")
     parser.add_argument("--output", default="outputs/scratch_model", help="Output directory")
-    parser.add_argument("--vocab-size", type=int, default=800, help="Custom SentencePiece BPE vocabulary size")
+    parser.add_argument("--vocab-size", type=int, default=1600, help="Custom SentencePiece BPE vocabulary size")
     parser.add_argument("--hidden-size", type=int, default=256, help="Transformer hidden dimension")
     parser.add_argument("--layers", type=int, default=6, help="Number of Transformer layers")
     parser.add_argument("--heads", type=int, default=4, help="Number of attention heads")
     parser.add_argument("--ctx-len", type=int, default=512, help="Max context length")
-    parser.add_argument("--epochs", type=int, default=20, help="Training epochs")
-    parser.add_argument("--batch-size", type=int, default=2, help="Batch size")
-    parser.add_argument("--lr", type=float, default=5e-4, help="Learning rate")
+    parser.add_argument("--epochs", type=int, default=60, help="Training epochs")
+    parser.add_argument("--batch-size", type=int, default=4, help="Batch size")
+    parser.add_argument("--lr", type=float, default=8e-4, help="Learning rate")
     return parser.parse_args()
 
 
@@ -128,8 +128,10 @@ def main() -> None:
         num_train_epochs=args.epochs,
         per_device_train_batch_size=args.batch_size,
         learning_rate=args.lr,
-        warmup_steps=10,
-        logging_steps=5,
+        lr_scheduler_type="cosine",
+        weight_decay=0.01,
+        warmup_steps=15,
+        logging_steps=20,
         save_strategy="no",
         use_cpu=not has_cuda,
         fp16=has_cuda,
