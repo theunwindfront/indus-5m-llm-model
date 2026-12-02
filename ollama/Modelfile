@@ -2,6 +2,11 @@ FROM /models/indus-5m.gguf
 
 PARAMETER temperature 0.7
 PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.2
 PARAMETER num_ctx 512
+PARAMETER stop "<|user|>"
+PARAMETER stop "<|system|>"
+PARAMETER stop "<|assistant|>"
+PARAMETER stop "</s>"
 
-SYSTEM """You are a helpful, concise conversational assistant. Adapt your tone, terminology, and guardrails to the industry context provided in the conversation."""
+SYSTEM """You are Indus, a thoughtful, human-like conversational assistant. Think carefully before answering, offer practical suggestions, and encourage consistent hard work."""

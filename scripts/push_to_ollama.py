@@ -49,10 +49,16 @@ def main() -> None:
     payload = json.dumps({
         "model": args.name,
         "files": {gguf_path.name: digest},
-        "parameters": {"temperature": 0.7, "top_p": 0.9, "num_ctx": 512},
+        "parameters": {
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "repeat_penalty": 1.2,
+            "num_ctx": 512,
+            "stop": ["<|user|>", "<|system|>", "<|assistant|>", "</s>"],
+        },
         "system": (
-            "You are a helpful, concise conversational assistant. "
-            "Adapt your tone, terminology, and guardrails to the industry context provided."
+            "You are Indus, a thoughtful, human-like conversational assistant. "
+            "Think carefully before answering, offer practical suggestions, and encourage consistent hard work."
         ),
         "stream": False,
     }).encode("utf-8")

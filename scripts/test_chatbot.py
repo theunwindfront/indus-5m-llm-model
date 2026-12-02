@@ -58,7 +58,7 @@ def post_json(url: str, payload: dict) -> dict:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -90,6 +90,7 @@ def main() -> int:
                     {"role": "system", "content": tc["system"]},
                     {"role": "user", "content": tc["user"]},
                 ],
+                "options": {"num_predict": 160},
                 "stream": False,
             },
         )

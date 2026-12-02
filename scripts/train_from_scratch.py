@@ -11,7 +11,7 @@ import tempfile
 
 import sentencepiece as spm
 import torch
-from datasets import Dataset
+from datasets import Dataset, load_dataset
 from transformers import (
     DataCollatorForLanguageModeling,
     LlamaConfig,
@@ -75,6 +75,8 @@ def train_custom_tokenizer(texts: list[str], vocab_size: int, out_dir: Path) -> 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train a custom Transformer chatbot from scratch")
     parser.add_argument("--data", default="data/train.jsonl", help="Path to JSONL training data")
+    parser.add_argument("--hf-dataset", default="", help="Optional Hugging Face dataset ID (e.g. OpenAssistant/oasst1)")
+    parser.add_argument("--hf-limit", type=int, default=5000, help="Max rows to load from --hf-dataset")
     parser.add_argument("--output", default="outputs/scratch_model", help="Output directory")
     parser.add_argument("--vocab-size", type=int, default=1600, help="Custom SentencePiece BPE vocabulary size")
     parser.add_argument("--hidden-size", type=int, default=256, help="Transformer hidden dimension")
@@ -93,7 +95,18 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     texts = load_conversations(args.data)
-    print(f"Loaded {len(texts)} conversations from {args.data}")
+    if args.hf_dataset:
+        print(f"Streaming up to {args.hf_limit} rows from Hugging Face dataset: {args.hf_dataset}...")
+        hf_stream = load_dataset(args.hf_dataset, split="train", streaming=True)
+        for i, row in enumerate(hf_stream):
+            if i >= args.hf_limit:
+                break
+            if "messages" in row and isinstance(row["messages"], list):
+                parts = [f"<|{m['role']}|>\n{m['content']}\n" for m in row["messages"]]
+                texts.append("".join(parts))
+            elif "text" in row and isinstance(row["text"], str):
+                texts.append(row["text"])
+    print(f"Loaded {len(texts)} conversations total")
 
     print(f"Training custom SentencePiece BPE tokenizer (vocab_size={args.vocab_size})...")
     tokenizer, sp = train_custom_tokenizer(texts, args.vocab_size, out_dir)
